@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Stablecoins - Finance Numérique 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-blue: #0f1d3d;
+            --navy: #1a2a52;
+            --light-blue: #2d4a7b;
+            --cyan: #00d4ff;
+            --gold: #ffd700;
+            --cream: #f5f7fa;
+            --text-dark: #1a1a1a;
+            --text-light: #f5f7fa;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATIONS PROFESSIONNELLES ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 29, 61, 0.98);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.1);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--cyan), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyan), var(--gold));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--navy) 50%, var(--light-blue) 100%);
+            color: var(--text-light);
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 0%, rgba(45, 74, 123, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            animation: slideInLeft 0.8s ease-out 0.1s both;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto 1rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        /* ===== SECTIONS GÉNÉRALES ===== */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: var(--dark-blue);
+            text-align: center;
+            position: relative;
+            padding-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease-out;
+            letter-spacing: -0.5px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cyan), var(--gold));
+            border-radius: 2px;
+            animation: scaleX 0.8s ease-out 0.3s forwards;
+        }
+
+        @keyframes scaleX {
+            to {
+                transform: translateX(-50%) scaleX(1);
+            }
+        }
+
+        /* ===== CARDS ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-top: 4px solid var(--cyan);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.15);
+            border-top-color: var(--gold);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== COMPARAISON TABLE ===== */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .comparison-table thead {
+            background: linear-gradient(135deg, var(--dark-blue), var(--navy));
+        }
+
+        .comparison-table th {
+            color: var(--text-light);
+            padding: 1.8rem;
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.05), transparent);
+            transform: scaleX(1.01);
+            transform-origin: left;
+        }
+
+        .comparison-table td {
+            padding: 1.8rem;
+            color: #555;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ===== GRAPHIQUE BARRES ===== */
+        .chart-container {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            margin-top: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .chart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .chart-item:nth-child(1) { animation-delay: 0.3s; }
+        .chart-item:nth-child(2) { animation-delay: 0.4s; }
+        .chart-item:nth-child(3) { animation-delay: 0.5s; }
+        .chart-item:nth-child(4) { animation-delay: 0.6s; }
+        .chart-item:nth-child(5) { animation-delay: 0.7s; }
+
+        .chart-label {
+            min-width: 160px;
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        .chart-bar {
+            flex: 1;
+            height: 40px;
+            background: linear-gradient(90deg, #e74c3c, #e8a0a0);
+            border-radius: 20px;
+            margin: 0 1.5rem;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: slideInLeft 0.8s ease-out both;
+            max-width: 500px;
+        }
+
+        .chart-bar.good {
+            background: linear-gradient(90deg, #2ecc71, #a9e5a8);
+        }
+
+        .chart-bar.warning {
+            background: linear-gradient(90deg, #f39c12, #f5b95c);
+        }
+
+        .chart-value {
+            min-width: 70px;
+            text-align: right;
+            font-weight: 800;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        /* ===== CARTES RÉGIONS ===== */
+        .regions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .region-card {
+            border-radius: 16px;
+            padding: 2.5rem;
+            color: #000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: scaleIn 0.6s ease-out both;
+        }
+
+        .region-card:nth-child(1) { animation-delay: 0.1s; }
+        .region-card:nth-child(2) { animation-delay: 0.2s; }
+        .region-card:nth-child(3) { animation-delay: 0.3s; }
+        .region-card:nth-child(4) { animation-delay: 0.4s; }
+        .region-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .region-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .region-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+        }
+
+        .region-card:hover::before {
+            opacity: 1;
+        }
+
+        .region-card h3 {
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .region-card p {
+            line-height: 1.8;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .region-1 { background: #e8b4b4; border-left-color: #c85a54; }
+        .region-2 { background: #f5d89e; border-left-color: #d4a574; }
+        .region-3 { background: #a8d5f7; border-left-color: #6ba3c8; }
+        .region-4 { background: #c4e8a8; border-left-color: #8fbc5a; }
+        .region-5 { background: #e5c8f7; border-left-color: #b88dd4; }
+
+        /* ===== SECTION RENDEMENTS ===== */
+        .yield-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .yield-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, white 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            border-left: 5px solid;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .yield-card:nth-child(1) { animation-delay: 0.1s; border-left-color: #e74c3c; }
+        .yield-card:nth-child(2) { animation-delay: 0.2s; border-left-color: #f39c12; }
+        .yield-card:nth-child(3) { animation-delay: 0.3s; border-left-color: #2ecc71; }
+
+        .yield-percent {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 1rem 0;
+        }
+
+        .yield-label {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* ===== RÉSUMÉ EXÉCUTIF ===== */
+        .summary-section {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--navy) 100%);
+            color: var(--text-light);
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 0% 100%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 100% 0%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .summary-section h2 {
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .summary-section h2::after {
+            background: var(--gold);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .summary-item:nth-child(1) { animation-delay: 0.2s; }
+        .summary-item:nth-child(2) { animation-delay: 0.3s; }
+        .summary-item:nth-child(3) { animation-delay: 0.4s; }
+
+        .summary-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-8px);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .summary-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            animation: countUp 1s ease-out 0.5s both;
+        }
+
+        .summary-label {
+            font-size: 1.05rem;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        /* ===== QUESTIONS STRATÉGIQUES ===== */
+        .strategic-questions {
+            background: rgba(255, 215, 0, 0.12);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-top: 3rem;
+            border-left: 5px solid var(--gold);
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.6s ease-out 0.5s both;
+        }
+
+        .strategic-questions h3 {
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-size: 1.4rem;
+        }
+
+        .question-item {
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .question-item:nth-child(1) { animation-delay: 0.6s; }
+        .question-item:nth-child(2) { animation-delay: 0.7s; }
+        .question-item:nth-child(3) { animation-delay: 0.8s; }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            color: var(--text-light);
+        }
+
+        .question-description {
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        /* ===== CONCLUSIONS ===== */
+        .conclusions {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .conclusions h3 {
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-size: 1.4rem;
+        }
+
+        .conclusion-list {
+            list-style: none;
+            color: var(--text-light);
+        }
+
+        .conclusion-list li {
+            margin-bottom: 1.5rem;
+            padding-left: 3rem;
+            position: relative;
+            line-height: 1.8;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .conclusion-list li:nth-child(1) { animation-delay: 0.7s; }
+        .conclusion-list li:nth-child(2) { animation-delay: 0.8s; }
+        .conclusion-list li:nth-child(3) { animation-delay: 0.9s; }
+        .conclusion-list li:nth-child(4) { animation-delay: 1s; }
+        .conclusion-list li:nth-child(5) { animation-delay: 1.1s; }
+
+        .conclusion-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.3rem;
+            animation: scaleIn 0.6s ease-out both;
+        }
+
+        .conclusion-list li:nth-child(1)::before { animation-delay: 0.9s; }
+        .conclusion-list li:nth-child(2)::before { animation-delay: 1s; }
+        .conclusion-list li:nth-child(3)::before { animation-delay: 1.1s; }
+        .conclusion-list li:nth-child(4)::before { animation-delay: 1.2s; }
+        .conclusion-list li:nth-child(5)::before { animation-delay: 1.3s; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark-blue);
+            color: var(--text-light);
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        footer p {
+            margin-bottom: 0.8rem;
+        }
+
+        footer hr {
+            margin: 1.5rem 0;
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .comparison-table th, 
+            .comparison-table td {
+                padding: 1rem 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .chart-container {
+                padding: 1.5rem;
+            }
+
+            .strategic-questions {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Visibility observer */
+        .fade-in-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">💰 STABLECOINS</div>
+        <ul class="nav-links">
+            <li><a href="#definition">Définition</a></li>
+            <li><a href="#familles">Familles</a></li>
+            <li><a href="#mecanismes">Mécanismes</a></li>
+            <li><a href="#acteurs">Acteurs</a></li>
+            <li><a href="#marche">Marché</a></li>
+            <li><a href="#paiements">Paiements</a></li>
+            <li><a href="#risques">Risques</a></li>
+            <li><a href="#reglementation">Réglementation</a></li>
+            <li><a href="#resume">Résumé</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Les Stablecoins</h1>
+        <p class="hero-subtitle">Mécanismes · Marchés · Réglementation · Perspectives 2025</p>
+        <p class="hero-desc">Finance numérique & crypto-actifs | Une présentation complète de la révolution monétaire</p>
+    </section>
+
+    <!-- Pourquoi les stablecoins existent -->
+    <section>
+        <h2>Pourquoi les stablecoins existent ?</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>🎯 Le problème</h3>
+                <p>Le Bitcoin a perdu jusqu'à <strong>-80% de sa valeur en 12 mois</strong>. Impossible d'utiliser une telle monnaie volatile pour payer son loyer, facturer un client ou conserver une épargne stable.</p>
+            </div>
+            <div class="card">
+                <h3>💎 Stabilité</h3>
+                <p>Indexée sur un actif stable (dollar, euro, or). <strong>Volatilité quasi nulle</strong> comparée aux cryptos classiques.</p>
+            </div>
+            <div class="card">
+                <h3>⚡ Vitesse blockchain</h3>
+                <p>Règlement en <strong>secondes</strong>, <strong>24h/24, 7j/7</strong>, sans intermédiaire bancaire. Alternative directe aux virements SWIFT.</p>
+            </div>
+            <div class="card">
+                <h3>🌐 Accessibilité</h3>
+                <p>Pas de compte bancaire requis. <strong>Un wallet numérique suffit</strong>. Accès pour les 1.7B personnes sans services bancaires.</p>
+            </div>
+            <div class="card">
+                <h3>⚙️ Programmabilité</h3>
+                <p>Intégrable dans des smart contracts pour <strong>automatiser les flux</strong> financiers et commerciaux.</p>
+            </div>
+            <div class="card">
+                <h3>📊 Marché en croissance</h3>
+                <p><strong>200+ Mds $ de capitalisation</strong> en 2024. Croissance de <strong>1500% depuis 2020</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Définition -->
+    <section id="definition" style="background: white;">
+        <h2>Définition</h2>
+        <div class="chart-container">
+            <p style="font-size: 1.15rem; line-height: 1.9; color: var(--navy); margin-bottom: 2rem;">
+                <strong>Un stablecoin</strong> est un crypto-actif conçu pour maintenir une valeur stable, <strong>indexé sur un actif de référence</strong> (dollar, euro, or…), combinant la technologie blockchain avec la <strong>stabilité d'une monnaie traditionnelle</strong>.
+            </p>
+            <hr style="margin: 2rem 0; border: none; border-top: 2px solid #eee;">
+            <div class="cards-grid">
+                <div class="card" style="border-top-color: var(--gold);">
+                    <h3>💎 Stabilité</h3>
+                    <p>Valeur indexée. Volatilité quasi nulle.</p>
+                </div>
+                <div class="card" style="border-top-color: var(--cyan);">
+                    <h3>⚡ Vitesse</h3>
+                    <p>Transferts instantanés, 24h/24, 7j/7, partout.</p>
+                </div>
+                <div class="card" style="border-top-color: var(--gold);">
+                    <h3>🔗 Programmabilité</h3>
+                    <p>Intégration native dans les smart contracts.</p>
+                </div>
+                <div class="card" style="border-top-color: var(--cyan);">
+                    <h3>🌍 Accessibilité</h3>
+                    <p>Sans compte bancaire. Wallet numérique suffit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Les 4 familles -->
+    <section id="familles" style="background: linear-gradient(135deg, rgba(15, 29, 61, 0.03) 0%, rgba(45, 74, 123, 0.03) 100%);">
+        <h2>Les 4 familles de stablecoins</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>🏦 Fiat-Backed</h3>
+                <p><strong>Réserves en $ ou €</strong></p>
+                <p style="margin-top: 1rem; color: var(--light-blue); font-weight: 600;">USDT · USDC · PYUSD</p>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #eee;">
+                <p style="font-size: 0.9rem; color: #666;">✓ Centralisé · Auditable<br>⚠ Risque émetteur</p>
+            </div>
+            <div class="card">
+                <h3>⛓️ Crypto-Backed</h3>
+                <p><strong>Sur-collatéralisé en crypto</strong></p>
+                <p style="margin-top: 1rem; color: var(--light-blue); font-weight: 600;">DAI · crvUSD</p>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #eee;">
+                <p style="font-size: 0.9rem; color: #666;">✓ Décentralisé · Liquidation auto<br>⚠ Volatilité collatéraux</p>
+            </div>
+            <div class="card">
+                <h3>🏆 Commodity-Backed</h3>
+                <p><strong>Adossé à l'or / matières 1ères</strong></p>
+                <p style="margin-top: 1rem; color: var(--light-blue); font-weight: 600;">PAXG · XAUt</p>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #eee;">
+                <p style="font-size: 0.9rem; color: #666;">✓ Tangible · Niche<br>⚠ Logistique custody</p>
+            </div>
+            <div class="card">
+                <h3>🤖 Algorithmique</h3>
+                <p><strong>Mécanisme offre / demande</strong></p>
+                <p style="margin-top: 1rem; color: #e74c3c; font-weight: 600;">TerraUST ❌ (Effondré)</p>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #eee;">
+                <p style="font-size: 0.9rem; color: #666;">✗ Innovant mais fragile<br>✗ Interdit sous MiCA</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comment fonctionne la stabilité -->
+    <section id="mecanismes" style="background: white;">
+        <h2>Comment fonctionne la stabilité ?</h2>
+        
+        <div style="margin-top: 2rem;">
+            <h3 style="color: var(--navy); margin-bottom: 1.5rem; font-size: 1.4rem;">🏦 Fiat-Backed — Logique simple</h3>
+            <div class="chart-container">
+                <p style="color: #555; line-height: 1.8; margin-bottom: 1.5rem;">
+                    <strong style="color: var(--navy);">1 USDC émis = 1 dollar en réserve.</strong> Rachat garanti 1:1. La stabilité dépend de la qualité et de la transparence des audits. Circle détient les réserves en bons du Trésor US (très régulé).
+                </p>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <h3 style="color: var(--navy); margin-bottom: 1.5rem; font-size: 1.4rem;">⛓️ Crypto-Collatéralisé — DAI (Décentralisé)</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3 style="color: var(--gold);">1️⃣ Dépôt collatéral</h3>
+                    <p>L'utilisateur dépose <strong>150$ en ETH</strong> dans un smart contract Maker.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--gold);">2️⃣ Émission DAI</h3>
+                    <p>Il génère jusqu'à <strong>100 DAI</strong> (ratio de collatéralisation <strong>150%</strong>).</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--gold);">3️⃣ Surveillance oracle</h3>
+                    <p>Des oracles suivent le prix de l'ETH en <strong>temps réel</strong> pour maintenir l'ancrage.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--gold);">4️⃣ Liquidation auto</h3>
+                    <p>Si ETH chute sous le seuil → <strong>liquidation automatique, sans humain.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <h3 style="color: var(--navy); margin-bottom: 1.5rem; font-size: 1.4rem;">🎁 Yield-Bearing — Nouvelle génération</h3>
+            <div class="chart-container">
+                <p style="color: #555; line-height: 1.8;">
+                    Les réserves sont investies dans des <strong>bons du Trésor tokenisés</strong> ou protocoles DeFi. Les intérêts sont <strong>redistribués automatiquement</strong> aux détenteurs. Exemples : <strong>sDAI · USDY (Ondo) · USDe (Ethena)</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acteurs majeurs -->
+    <section id="acteurs" style="background: linear-gradient(135deg, rgba(15, 29, 61, 0.03) 0%, rgba(45, 74, 123, 0.03) 100%);">
+        <h2>Les acteurs majeurs de l'écosystème</h2>
+        
+        <h3 style="color: var(--navy); margin-top: 2rem; margin-bottom: 1.5rem; font-size: 1.3rem;">📤 Émetteurs</h3>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Tether (USDT)</h3>
+                <p><strong>~65% du marché.</strong> Présent sur <strong>15+ blockchains.</strong> Controversé sur ses réserves. Malgré les critiques, reste dominant.</p>
+            </div>
+            <div class="card">
+                <h3>Circle (USDC)</h3>
+                <p><strong>Très régulé.</strong> Réserves en <strong>bons du Trésor US.</strong> Cible les institutionnels. Transparence maximale.</p>
+            </div>
+            <div class="card">
+                <h3>PayPal (PYUSD)</h3>
+                <p>Géant traditionnel, <strong>400M d'utilisateurs potentiels.</strong> Lancé en 2023. Intégration facile pour les utilisateurs non-crypto.</p>
+            </div>
+        </div>
+
+        <h3 style="color: var(--navy); margin-top: 2rem; margin-bottom: 1.5rem; font-size: 1.3rem;">🔗 Protocoles DeFi</h3>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>MakerDAO / Sky</h3>
+                <p>Émet le <strong>DAI.</strong> Fonctionne comme une <strong>banque centrale décentralisée.</strong> Gouvernance communautaire.</p>
+            </div>
+            <div class="card">
+                <h3>Aave & Compound</h3>
+                <p>Prêts / emprunts en stablecoins. <strong>Taux algorithmiques</strong>, sans intermédiaire. Volumes massifs.</p>
+            </div>
+            <div class="card">
+                <h3>Curve Finance</h3>
+                <p>Échanges massifs entre stablecoins. <strong>Milliards de liquidités quotidiens.</strong> Infrastructure critique de liquidité.</p>
+            </div>
+        </div>
+
+        <h3 style="color: var(--navy); margin-top: 2rem; margin-bottom: 1.5rem; font-size: 1.3rem;">🏢 Institutionnels</h3>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>BlackRock (BUIDL)</h3>
+                <p>Tokenisation de fonds monétaires sur Ethereum. <strong>500M$ en quelques semaines.</strong> Validation institutionnelle majeure.</p>
+            </div>
+            <div class="card">
+                <h3>Stripe / Bridge</h3>
+                <p>Acquisition pour <strong>1,1 Md$</strong> — infrastructure stablecoin B2B. Infrastructure critique pour les paiements.</p>
+            </div>
+            <div class="card">
+                <h3>Visa & Mastercard</h3>
+                <p>Règlements en USDC intégrés sur leurs réseaux de paiement mondiaux. Convergence banques / crypto.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Le marché en chiffres -->
+    <section id="marche" style="background: white;">
+        <h2>Le marché en chiffres</h2>
+        <div class="yield-comparison" style="margin-top: 3rem;">
+            <div class="yield-card" style="border-left-color: var(--cyan);">
+                <div style="font-size: 2.5rem;">200+</div>
+                <div class="yield-label" style="color: var(--navy); font-weight: 700;">Mds $ de capitalisation</div>
+                <p style="color: #666; margin-top: 1rem; font-size: 0.9rem;">Capitalisation totale (2024)</p>
+            </div>
+            <div class="yield-card" style="border-left-color: var(--gold);">
+                <div style="font-size: 2.5rem;">+1500%</div>
+                <div class="yield-label" style="color: var(--navy); font-weight: 700;">Croissance</div>
+                <p style="color: #666; margin-top: 1rem; font-size: 0.9rem;">Progression 2020–2024</p>
+            </div>
+            <div class="yield-card" style="border-left-color: var(--cyan);">
+                <div style="font-size: 2.5rem;">65%</div>
+                <div class="yield-label" style="color: var(--navy); font-weight: 700;">Domination USDT</div>
+                <p style="color: #666; margin-top: 1rem; font-size: 0.9rem;">Part de marché</p>
+            </div>
+            <div class="yield-card" style="border-left-color: var(--gold);">
+                <div style="font-size: 2.5rem;">15+</div>
+                <div class="yield-label" style="color: var(--navy); font-weight: 700;">Réseaux</div>
+                <p style="color: #666; margin-top: 1rem; font-size: 0.9rem;">Blockchains supportés</p>
+            </div>
+        </div>
+        <div class="chart-container" style="margin-top: 2rem; background: linear-gradient(135deg, #f5f7fa, white);">
+            <p style="color: var(--navy); font-weight: 600; text-align: center;">
+                ⚡ <strong>Signal majeur :</strong> En 2024, les volumes mensuels des stablecoins ont dépassé ceux de Visa sur certaines périodes — un signal fort de maturité du marché et d'adoption croissante.
+            </p>
+            <p style="color: #999; font-size: 0.9rem; text-align: center; margin-top: 1rem;">Sources : CoinMarketCap, DefiLlama, BRI — données 2024</p>
+        </div>
+    </section>
+
+    <!-- Paiements & Transferts (nouvelle section) -->
+    <section id="paiements" style="background: linear-gradient(135deg, rgba(15, 29, 61, 0.03) 0%, rgba(45, 74, 123, 0.03) 100%);">
+        <h2>Paiements & Transferts</h2>
+        <p style="text-align: center; font-size: 1.15rem; color: #666; margin-bottom: 2rem; font-weight: 500;">
+            L'avantage décisif des stablecoins par rapport aux systèmes traditionnels
+        </p>
+        <div class="cards-grid">
+            <div class="card" style="border-top-color: var(--gold);">
+                <h3>💰 Transferts Internationaux</h3>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 1rem 0;">
+                <p><strong style="color: #e74c3c;">SWIFT (Traditionnel)</strong></p>
+                <ul style="margin: 0.5rem 0 1rem 1.5rem; color: #666; font-size: 0.9rem;">
+                    <li>2-5 jours</li>
+                    <li>3-6% de frais</li>
+                    <li>Horaires bancaires</li>
+                </ul>
+                <p><strong style="color: #2ecc71;">Stablecoins</strong></p>
+                <ul style="margin: 0.5rem 0 0 1.5rem; color: #666; font-size: 0.9rem;">
+                    <li><strong>Secondes</strong></li>
+                    <li><strong>&lt;1$ de frais</strong></li>
+                    <li><strong>24h/24, 7j/7</strong></li>
+                </ul>
+            </div>
+            <div class="card" style="border-top-color: var(--cyan);">
+                <h3>🌍 Remittances</h3>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 1rem 0;">
+                <p><strong style="color: #333;">Marché actuel</strong></p>
+                <ul style="margin: 0.5rem 0 1rem 1.5rem; color: #666; font-size: 0.9rem;">
+                    <li>800+ Mds$/an</li>
+                    <li>6% frais moyens</li>
+                    <li>Délai : 2-10 jours</li>
+                </ul>
+                <p><strong style="color: #333;">Avec Stablecoins</strong></p>
+                <ul style="margin: 0.5rem 0 0 1.5rem; color: #666; font-size: 0.9rem;">
+                    <li><strong>&lt;1% frais</strong></li>
+                    <li><strong>Instantané</strong></li>
+                    <li><strong>1.7B personnes accèdent</strong></li>
+                </ul>
+            </div>
+            <div class="card" style="border-top-color: var(--gold);">
+                <h3>🏢 Commerce B2B</h3>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 1rem 0;">
+                <p><strong style="color: #333;">Méthode classique</strong></p>
+                <ul style="margin: 0.5rem 0 1rem 1.5rem; color: #666; font-size: 0.9rem;">
+                    <li>Facture → virement</li>
+                    <li>Délai T+1 à T+3</li>
+                    <li>Coûts de change</li>
+                </ul>
+                <p><strong style="color: #333;">Avec Stablecoins</strong></p>
+                <ul style="margin: 0.5rem 0 0 1.5rem; color: #666; font-size: 0.9rem;">
+                    <li><strong>Contrat smart</strong></li>
+                    <li><strong>T+0 instantané</strong></li>
+                    <li><strong>Programmable</strong></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparatif des coûts -->
+    <section style="background: white;">
+        <h2>Comparatif des coûts</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem; font-weight: 500;">
+            Frais de transfert pour 1 000 USD
+        </p>
+        <div class="chart-container">
+            <div class="chart-item">
+                <div class="chart-label">Virement SWIFT</div>
+                <div class="chart-bar" style="width: 90%;"></div>
+                <div class="chart-value">4.5%</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-label">Western Union</div>
+                <div class="chart-bar" style="width: 100%;"></div>
+                <div class="chart-value">5.0%</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-label">Wire Bancaire</div>
+                <div class="chart-bar warning" style="width: 50%;"></div>
+                <div class="chart-value">2.5%</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-label">USDT Transfert</div>
+                <div class="chart-bar good" style="width: 2%;"></div>
+                <div class="chart-value">0.1%</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-label">USDC Transfert</div>
+                <div class="chart-bar good" style="width: 1.6%;"></div>
+                <div class="chart-value">0.08%</div>
+            </div>
+        </div>
+        <p style="text-align: center; color: #999; font-size: 0.9rem; margin-top: 2rem;">
+            Estimation coût moyen | Frais d'émission, change, intermédiaires inclus | Données 2024
+        </p>
+    </section>
+
+    <!-- Impact régional -->
+    <section style="background: linear-gradient(135deg, rgba(15, 29, 61, 0.03) 0%, rgba(45, 74, 123, 0.03) 100%);">
+        <h2>Cas d'usage : Impact par région</h2>
+        <div class="regions-grid">
+            <div class="region-card region-1">
+                <h3>🌎 Amérique Latine</h3>
+                <p><strong>Inflation chronique</strong><br>
+                Argentine, Venezuela<br>
+                Stablecoins = épargne en dollars stable</p>
+            </div>
+            <div class="region-card region-2">
+                <h3>🌍 Afrique</h3>
+                <p><strong>Inclusion bancaire</strong><br>
+                Remittances, paiements<br>
+                Wallet mobile = accès financier</p>
+            </div>
+            <div class="region-card region-3">
+                <h3>🌏 Asie du Sud</h3>
+                <p><strong>Commerce transfrontalier</strong><br>
+                Inde, Bangladesh, Pakistan<br>
+                B2B sans intermédiaire</p>
+            </div>
+            <div class="region-card region-4">
+                <h3>🏙️ Pays développés</h3>
+                <p><strong>DeFi & rendements</strong><br>
+                UE, USA, Japon<br>
+                Alternative aux taux bas</p>
+            </div>
+            <div class="region-card region-5">
+                <h3>⚙️ Entreprises</h3>
+                <p><strong>Trésorerie & paiements</strong><br>
+                Ensembles exportateurs<br>
+                Liquidité instantanée</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rendements comparés -->
+    <section style="background: white;">
+        <h2>Comparatif des rendements — 2024–2025</h2>
+        <div class="yield-comparison">
+            <div class="yield-card" style="border-left-color: #e74c3c;">
+                <div class="yield-label" style="color: #333; font-weight: 700;">COMPTE COURANT</div>
+                <div class="yield-percent" style="color: #e74c3c;">0.05%</div>
+                <p style="color: #999; font-size: 0.85rem;">Épargne bancaire</p>
+            </div>
+            <div class="yield-card" style="border-left-color: #f39c12;">
+                <div class="yield-label" style="color: #333; font-weight: 700;">LIVRET A</div>
+                <div class="yield-percent" style="color: #f39c12;">3.0%</div>
+                <p style="color: #999; font-size: 0.85rem;">Plafonné à 22 950€</p>
+            </div>
+            <div class="yield-card" style="border-left-color: #f39c12;">
+                <div class="yield-label" style="color: #333; font-weight: 700;">FONDS MONÉTAIRE</div>
+                <div class="yield-percent" style="color: #f39c12;">3.5%</div>
+                <p style="color: #999; font-size: 0.85rem;">Sûr, sans plafond</p>
+            </div>
+            <div class="yield-card" style="border-left-color: #2ecc71;">
+                <div class="yield-label" style="color: #333; font-weight: 700;">sDAI (SPARK)</div>
+                <div class="yield-percent" style="color: #2ecc71;">6.5%</div>
+                <p style="color: #999; font-size: 0.85rem;">DeFi modéré</p>
+            </div>
+            <div class="yield-card" style="border-left-color: #2ecc71;">
+                <div class="yield-label" style="color: #333; font-weight: 700;">AAVE USDC</div>
+                <div class="yield-percent" style="color: #2ecc71;">5.5%</div>
+                <p style="color: #999; font-size: 0.85rem;">Smart contract</p>
+            </div>
+            <div class="yield-card" style="border-left-color: #2ecc71;">
+                <div class="yield-label" style="color: #333; font-weight: 700;">USDe (ETHENA)</div>
+                <div class="yield-percent" style="color: #2ecc71;">17.5%</div>
+                <p style="color: #999; font-size: 0.85rem;">Stratégies avancées</p>
+            </div>
+        </div>
+        <div class="chart-container" style="background: linear-gradient(135deg, #fff5e6, white); margin-top: 2rem;">
+            <p style="color: #f39c12; font-weight: 700; text-align: center;">
+                ⚠️ Rendement élevé ≠ sécurité garantie
+            </p>
+            <p style="color: #666; text-align: center; margin-top: 1rem; font-size: 0.9rem;">
+                Stablecoins DeFi (4-8%) offrent de meilleurs rendements que les banques, mais avec des risques de smart contract. Stratégies avancées (10-25%) comportent des risques élevés liés aux dérivés.
+            </p>
+        </div>
+    </section>
+
+    <!-- Comparatif avec Banques -->
+    <section style="background: linear-gradient(135deg, rgba(15, 29, 61, 0.03) 0%, rgba(45, 74, 123, 0.03) 100%);">
+        <h2>Stablecoins vs Banques traditionnelles</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Banque Traditionnelle</th>
+                    <th>Stablecoin / DeFi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Virement international</strong></td>
+                    <td>SWIFT · 2–5 jours · frais 3–6%</td>
+                    <td>Blockchain · secondes · &lt; 1$</td>
+                </tr>
+                <tr>
+                    <td><strong>Épargne</strong></td>
+                    <td>Livret A 3% · plafonné à 22 950€</td>
+                    <td>DeFi 5–8% · sans plafond · 24/7</td>
+                </tr>
+                <tr>
+                    <td><strong>Crédit</strong></td>
+                    <td>Dossier · délais · conditions strictes</td>
+                    <td>Aave / Compound · instantané · algo</td>
+                </tr>
+                <tr>
+                    <td><strong>Change de devises</strong></td>
+                    <td>Bureau de change · spread 1–3%</td>
+                    <td>DEX (Curve, Uniswap) · spread &lt; 0,1%</td>
+                </tr>
+                <tr>
+                    <td><strong>Conservation d'actifs</strong></td>
+                    <td>Banque dépositaire · frais custody</td>
+                    <td>Self-custody · wallet · gratuit</td>
+                </tr>
+                <tr>
+                    <td><strong>Paiement B2B</strong></td>
+                    <td>Virement T+1 · horaires ouvrés</td>
+                    <td>USDC on-chain · T+0 · programmable</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- MNBC vs Stablecoins -->
+    <section style="background: white;">
+        <h2>MNBC — Concurrents ou compléments ?</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem;">Monnaies Numériques de Banque Centrale vs Stablecoins privés</p>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Critère</th>
+                    <th>Stablecoin Privé</th>
+                    <th>MNBC</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Émetteur</strong></td>
+                    <td>Acteur privé (entreprise)</td>
+                    <td>Banque centrale (État)</td>
+                </tr>
+                <tr>
+                    <td><strong>Risque de crédit</strong></td>
+                    <td>Risque contrepartie élevé</td>
+                    <td>Nul (risque souverain)</td>
+                </tr>
+                <tr>
+                    <td><strong>Programmabilité</strong></td>
+                    <td>Très élevée (smart contracts)</td>
+                    <td>Limitée (design public)</td>
+                </tr>
+                <tr>
+                    <td><strong>Interop. DeFi</strong></td>
+                    <td>Native, ouverte</td>
+                    <td>Nulle / expérimentale</td>
+                </tr>
+                <tr>
+                    <td><strong>Confidentialité</strong></td>
+                    <td>Pseudonyme (wallet public)</td>
+                    <td>Contrôlée par l'État</td>
+                </tr>
+                <tr>
+                    <td><strong>Innovation</strong></td>
+                    <td>Rapide (marché privé)</td>
+                    <td>Lente (contraintes légales)</td>
+                </tr>
+                <tr>
+                    <td><strong>Portée mondiale</strong></td>
+                    <td>Globale dès le lancement</td>
+                    <td>Limitée à la zone monétaire</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="chart-container" style="margin-top: 2rem; background: linear-gradient(135deg, #e6f3ff, white);">
+            <p style="color: var(--navy); font-weight: 600;">
+                <strong>130+ pays</strong> explorent des projets MNBC — BRI, 2024. <strong>Euro numérique :</strong> déploiement envisagé <strong>2027–2028.</strong>
+            </p>
+            <p style="color: #666; margin-top: 1rem;">
+                <strong>Scénario probable :</strong> Coexistence entre MNBC (fondations publiques de confiance) et stablecoins privés (innovation, programmabilité). Interopérabilité via protocoles comme Chainlink CCIP.
+            </p>
+        </div>
+    </section>
+
+    <!-- Risques & Cas critiques -->
+    <section id="risques" style="background: linear-gradient(135deg, rgba(15, 29, 61, 0.03) 0%, rgba(45, 74, 123, 0.03) 100%);">
+        <h2>Risques & Cas critiques</h2>
+        <div class="cards-grid">
+            <div class="card" style="border-top-color: #e74c3c;">
+                <h3>🚨 Terra / Luna (Mai 2022)</h3>
+                <p><strong style="color: #e74c3c;">40+ Mds$ détruits en 72h.</strong> Spirale de dépeg irréversible du stablecoin algorithmique TerraUST. Aucun collatéral réel pour absorber la panique. Lesson : les algo stablecoins sont fragiles.</p>
+            </div>
+            <div class="card" style="border-top-color: #e74c3c;">
+                <h3>⚠️ Tether — Controverse</h3>
+                <p><strong style="color: #e74c3c;">Amende de 41 M$ (CFTC, 2021).</strong> Opacité sur réserves. Tether avait prétendu avoir 100% des réserves en cash. Risque systémique majeur vu sa part de marché (65%).</p>
+            </div>
+            <div class="card" style="border-top-color: #f39c12;">
+                <h3>⚡ USDC — Dépeg (2023)</h3>
+                <p><strong style="color: #f39c12;">Perte temporaire de l'ancrage à 0,87$</strong> suite à la faillite de SVB. Rappel : le risque bancaire sous-jacent est réel même pour les stablecoins "sûrs".</p>
+            </div>
+            <div class="card" style="border-top-color: #e74c3c;">
+                <h3>🔒 Tornado Cash — Censure (2022)</h3>
+                <p><strong style="color: #e74c3c;">Circle a gelé les USDC</strong> liés au protocole sanctionné par les USA. Preuve : les stablecoins centralisés peuvent être censurés unilatéralement.</p>
+            </div>
+        </div>
+
+        <div style="background: white; border-radius: 16px; padding: 2.5rem; margin-top: 2rem; border-left: 5px solid #f39c12; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);">
+            <h3 style="color: var(--navy); margin-bottom: 1.5rem; font-size: 1.3rem;">⚠️ Risques systémiques majeurs</h3>
+            <ul style="list-style: none; color: #555;">
+                <li style="margin-bottom: 1.5rem;"><strong style="color: #e74c3c;">Tether (65% du marché) :</strong> Réserves opaques = choc systémique massif si faillite</li>
+                <li style="margin-bottom: 1.5rem;"><strong style="color: #e74c3c;">Volatilité des collatéraux :</strong> Stablecoins crypto-adossés = marges insuffisantes en cas de chute (ETH -30%)</li>
+                <li style="margin-bottom: 1.5rem;"><strong style="color: #e74c3c;">Centralisation des leviers :</strong> Émetteurs privés = pouvoir censuraire unilatéral</li>
+                <li><strong style="color: #e74c3c;">Intégration massive :</strong> 200 Mds$ intégrés dans l'infrastructure mondiale = risque de cascade en cascade</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Réglementation -->
+    <section id="reglementation" style="background: white;">
+        <h2>Réglementation mondiale</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>🇪🇺 MiCA (UE)</h3>
+                <p><strong>Premier cadre réglementaire mondial complet</strong> — en vigueur 2024.</p>
+                <ul style="margin-top: 1rem; color: #666; font-size: 0.9rem; list-style-position: inside;">
+                    <li>EMT : tokens 1 seule monnaie officielle</li>
+                    <li>ART : tokens panier d'actifs</li>
+                    <li>Autorisation préalable + supervision</li>
+                    <li>Réserves liquides, ségrégées, auditées</li>
+                    <li>Livre blanc obligatoire + droits détenteurs</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🇺🇸 États-Unis</h3>
+                <p><strong>GENIUS Act en discussion.</strong></p>
+                <ul style="margin-top: 1rem; color: #666; font-size: 0.9rem; list-style-position: inside;">
+                    <li>Réserves 1:1 exigées</li>
+                    <li>Supervision bancaire renforcée</li>
+                    <li>Restrictions algo stablecoins</li>
+                    <li>AML/KYC obligatoires</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🇬🇧 Royaume-Uni</h3>
+                <p><strong>Régime FCA en cours.</strong></p>
+                <ul style="margin-top: 1rem; color: #666; font-size: 0.9rem; list-style-position: inside;">
+                    <li>Stablecoins de paiement supervisés</li>
+                    <li>Agréments opérationnels</li>
+                    <li>Réserves garanties</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🌏 Asie & Autres</h3>
+                <p><strong>Approches variées</strong></p>
+                <ul style="margin-top: 1rem; color: #666; font-size: 0.9rem; list-style-position: inside;">
+                    <li>MAS (Singapour) : agréments</li>
+                    <li>Chine : interdit, e-CNY prioritaire</li>
+                    <li>GAFI : Travel Rule AML/KYC</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chronologie -->
+    <section style="background: linear-gradient(135deg, rgba(15, 29, 61, 0.03) 0%, rgba(45, 74, 123, 0.03) 100%);">
+        <h2>Chronologie 2014–2025</h2>
+        <div class="chart-container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <p style="color: #2ecc71; font-weight: 700; margin-bottom: 0.5rem;">2014</p>
+                    <p style="color: #333;">Lancement Tether & BitUSD</p>
+                </div>
+                <div>
+                    <p style="color: #2ecc71; font-weight: 700; margin-bottom: 0.5rem;">2017</p>
+                    <p style="color: #333;">Naissance du DAI (MakerDAO)</p>
+                </div>
+                <div>
+                    <p style="color: #2ecc71; font-weight: 700; margin-bottom: 0.5rem;">2019</p>
+                    <p style="color: #333;">Annonce Libra (Meta)</p>
+                </div>
+                <div>
+                    <p style="color: #2ecc71; font-weight: 700; margin-bottom: 0.5rem;">2020</p>
+                    <p style="color: #333;">Explosion DeFi Summer</p>
+                </div>
+                <div>
+                    <p style="color: #e74c3c; font-weight: 700; margin-bottom: 0.5rem;">Mai 2022 🔴</p>
+                    <p style="color: #333;">Chute TerraUST (40 Mds$ détruits)</p>
+                </div>
+                <div>
+                    <p style="color: #f39c12; font-weight: 700; margin-bottom: 0.5rem;">Mars 2023 🟡</p>
+                    <p style="color: #333;">Dépeg USDC (faillite SVB)</p>
+                </div>
+                <div>
+                    <p style="color: #2ecc71; font-weight: 700; margin-bottom: 0.5rem;">2023</p>
+                    <p style="color: #333;">PYUSD lancé (PayPal)</p>
+                </div>
+                <div>
+                    <p style="color: #2ecc71; font-weight: 700; margin-bottom: 0.5rem;">2024 🟢</p>
+                    <p style="color: #333;">MiCA · BlackRock BUIDL · Stripe · Visa</p>
+                </div>
+            </div>
+            <hr style="margin: 2rem 0; border: none; border-top: 1px solid #ddd;">
+            <p style="color: #666; font-size: 0.9rem; text-align: center;">
+                <strong>⏳ 2025 :</strong> Réglementation US, euro numérique, RWA tokenisés, convergence banques/crypto
+            </p>
+        </div>
+    </section>
+
+    <!-- Usages concrets -->
+    <section style="background: white;">
+        <h2>Usages concrets — À quoi servent-ils vraiment ?</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>💳 Paiements & transferts</h3>
+                <p>Envoi quasi-instantané, frais &lt; 1$, 24h/24. <strong>Alternative directe aux virements SWIFT</strong> pour les entreprises exportatrices.</p>
+            </div>
+            <div class="card">
+                <h3>🏦 DeFi (Finance décentralisée)</h3>
+                <p>Prêt, emprunt, épargne, trading sans banque. Les stablecoins sont <strong>la monnaie de base</strong> de tout l'écosystème DeFi (200+ Mds$).</p>
+            </div>
+            <div class="card">
+                <h3>🌍 Pays émergents</h3>
+                <p>En Argentine, Turquie, Nigeria, Venezuela : <strong>refuge contre l'hyperinflation</strong> et les restrictions de change.</p>
+            </div>
+            <div class="card">
+                <h3>🏢 B2B Trésorerie</h3>
+                <p>Règlement B2B instantané (T+0), gestion multi-devises, <strong>paiement de salaires transfrontaliers sans intermédiaire.</strong></p>
+            </div>
+            <div class="card">
+                <h3>📤 Remittances</h3>
+                <p>800+ Mds$/an de transferts mondiaux avec 6% de frais en moyenne. Les stablecoins les réduisent à &lt; 1%.</p>
+            </div>
+            <div class="card">
+                <h3>🏘️ RWA Tokenisés</h3>
+                <p>Monnaie de règlement pour les RWA tokenisés (obligations, immobilier, fonds). Marché estimé à <strong>10 000 Mds$ d'ici 2030.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact économique -->
+    <section style="background: linear-gradient(135deg, rgba(15, 29, 61, 0.03) 0%, rgba(45, 74, 123, 0.03) 100%);">
+        <h2>Impact économique et transformation</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>💰 Inclusion financière</h3>
+                <p><strong>1.7 Mds de personnes</strong> sans accès bancaire. Les stablecoins permettent l'épargne, le crédit et les transferts <strong>sans infrastructure physique.</strong></p>
+            </div>
+            <div class="card">
+                <h3>⚡ Réduction des frais</h3>
+                <p>Remittances : 6% → &lt; 1%. Commerce international : <strong>gains de liquidité de 50 Mds$/an</strong> estimés.</p>
+            </div>
+            <div class="card">
+                <h3>🏦 Disruption bancaire</h3>
+                <p>Dépôts, crédits, paiements : <strong>5 activités majeures</strong> des banques directement concurrencées. <strong>Marges compressées sur 5-10 ans.</strong></p>
+            </div>
+            <div class="card">
+                <h3>🌐 Intégration progressive</h3>
+                <p>Stablecoins intégrés dans les systèmes SWIFT, PayPal, Visa. <strong>Convergence inévitable</strong> avec l'infrastructure existante.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Résumé Exécutif -->
+    <section class="summary-section" id="resume">
+        <h2>Résumé Exécutif</h2>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <div class="summary-number">200+</div>
+                <div class="summary-label">Mds $ de capitalisation<br><small>Une infrastructure mondiale se construit</small></div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-number">5</div>
+                <div class="summary-label">Activités bancaires<br><small>directement concurrencées</small></div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-number">1,7B</div>
+                <div class="summary-label">Personnes sans accès<br><small>bancaire qui pourraient bénéficier</small></div>
+            </div>
+        </div>
+
+        <div class="strategic-questions">
+            <h3>Les 3 questions qui définissent l'avenir</h3>
+            
+            <div class="question-item">
+                <p class="question-title">1. Qui contrôlera la monnaie numérique de demain ?</p>
+                <p class="question-description">Banques centrales via les MNBC, acteurs privés via les stablecoins, ou coexistence ? La réponse déterminera l'<strong>architecture monétaire des 20 prochaines années.</strong></p>
+            </div>
+
+            <div class="question-item">
+                <p class="question-title">2. Comment concilier innovation et stabilité financière ?</p>
+                <p class="question-description">Programmabilité et décentralisation (avantages stablecoins) vs. protection consommateurs et stabilité systémique (objectifs réglementaires). <strong>MiCA est une première réponse.</strong></p>
+            </div>
+
+            <div class="question-item">
+                <p class="question-title">3. Disruption ou complémentarité avec les banques ?</p>
+                <p class="question-description">Les stablecoins vont-ils <strong>remplacer progressivement</strong> les services bancaires ou s'<strong>intégrer comme une couche technologique</strong> que les banques adopteront elles-mêmes ?</p>
+            </div>
+        </div>
+
+        <div class="conclusions">
+            <h3>Conclusions clés</h3>
+            <ul class="conclusion-list">
+                <li>
+                    <strong>Disruption majeure :</strong> Les banques sont concurrencées sur leurs 5 activités les plus rentables (transferts, épargne, crédit, change, paiements). Marges compressées inévitables.
+                </li>
+                <li>
+                    <strong>Risques critiques :</strong> TerraUST, Tether, dépeg USDC = la réglementation est une nécessité vitale pour la stabilité systémique. Concentration sur USDT (65%) est dangereuse.
+                </li>
+                <li>
+                    <strong>Réglementation en marche :</strong> MiCA en UE (en vigueur 2024), GENIUS aux USA (en discussion), soutien régulateur en Asie. Cadre légitime émergent et indispensable.
+                </li>
+                <li>
+                    <strong>Convergence inévitable :</strong> Stablecoins, MNBC et banques tokenisées coexisteront et s'hybrideront dans les 5-10 ans. Pas de winner-take-all.
+                </li>
+                <li>
+                    <strong>Inclusion financière :</strong> 1.7B personnes sans accès bancaire = opportunité majeure de transformation économique et réduction de l'inégalité financière mondiale.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="margin-bottom: 0.5rem;"><strong>Les Stablecoins — Finance Numérique 2025</strong></p>
+        <p style="opacity: 0.8;">Présentation complète | Mécanismes · Marchés · Réglementation · Perspectives</p>
+        <hr>
+        <p style="font-size: 0.9rem; opacity: 0.7;">Données sources : CoinMarketCap, DefiLlama, BRI, Banque Centrale Européenne | 2024-2025</p>
+    </footer>
+
+    <script>
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-on-scroll');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .region-card, .chart-item, .yield-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll pour les liens de navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
